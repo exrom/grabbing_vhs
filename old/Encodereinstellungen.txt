@@ -1,0 +1,17 @@
+Digitalisieren  von VHS-Bändern     04.04.2010
+
+1. Grabben 
+- Video Quelle VHS ist PAL 4:3, bei Camcorder-Aufnahmen immer interlaced! Grabben mit Auflösung 720x576.  PAL ?
+- Je 8 Pixel am Rand mit schwarz überblenden, damit unschöne VHS Ausfranzungen uberdeckt werden. Achtung: Ränder nicht abschneiden (cropping)! Das Format muss anschliessend immernoch 720x576 sein, sonst gibt es sehr hässliche Effekte durch das Interlaced Material. de.wikipedia.org/wiki/Zeilensprungverfahren
+- sofortiges Einpacken mit dem gewünschten Encoder (z.B. MPEG4 AVC/H264) kostet evtl. zuviel CPU, unkomprimiertes Speichern zuviel Platz bzw. HDD Performance. Teilweise auch Asynchronitäten aufgetreten. 
+Kompromiss: MJPEG mit höchster Qualität. Spart Platz und lässt sich danach gut schneiden. 
+- Alternativ Bild als 360x288 aufnehmen, dadurch keine Probleme mit Interlacing, aber Qualitätsverlust.
+- Rauschfilter
+- Audio gleich als MP3 44,1kHz, 64kBit mono encodieren
+
+2. Schneiden und Wandeln ins Zielformat
+- Synchronität prüfen
+- Testwiedergabe auf CRT Fernseher zur Kontrolle der interlaced Wiedergabe
+- Codecwahl: DIVX, constant Bitrate. MPEG 4 AVC/H264 ist zwar Standard, aber auf Standard-DVD Playern
+- Audio: direct stream copy, da es schon als MP3 vorliegt
+- 702x560 nach 720x576: Filter Resize, Aspect disbled, Filter mode: nearest neighbour, interlaced, letterbox 720x576
